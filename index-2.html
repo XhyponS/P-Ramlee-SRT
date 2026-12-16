@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P. Ramlee Subtitles</title>
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#e8f0ec;--ink:#10302e;--soft:#4c6663;--line:#10302e33;--btn:#a3242f;--btnink:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0f2725;--ink:#f1ead6;--soft:#a9bfba;--line:#f1ead633;--btn:#f0b429;--btnink:#1d1600}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Karla,system-ui,sans-serif}
+main{max-width:680px;margin:auto;padding:40px 20px}
+h1{font:400 clamp(2.2rem,9vw,4rem)/1.1 Limelight,Georgia,serif;margin:0 0 8px}
+p{color:var(--soft);margin:0 0 24px}
+input{box-sizing:border-box;width:100%;padding:12px 14px;font:inherit;color:var(--ink);background:transparent;border:2px solid var(--ink);border-radius:4px}
+ul{list-style:none;padding:0;margin:16px 0;border-top:4px double var(--line)}
+li{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line)}
+li div{min-width:0}
+h2{font-size:1.15rem;margin:0}
+small{display:block;color:var(--soft);overflow-wrap:anywhere}
+button{font:700 .95rem Karla,system-ui,sans-serif;background:var(--btn);color:var(--btnink);border:0;border-radius:4px;padding:10px 18px;cursor:pointer}
+a{color:inherit}
+.note{border:3px solid var(--btn);border-radius:4px;padding:14px 16px;margin:0 0 24px;font-weight:700}
+:focus-visible{outline:3px solid var(--btn);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>P. Ramlee Subtitles</h1>
+<p>Free .srt subtitle files for P. Ramlee films.</p>
+<div class="note" role="note">NOTE: THE MOVIES ARE NOT PROVIDED. THESE SRT FILES ARE ONLY FOR THE HD REMASTERS CONDUCTED BY ASTRO IN 2013-2014. ANY STANDARD DEFINITION MASTER OF ANY OF THESE MOVIES, THE SUBTITLES WILL NOT SYNC AND IT WILL BE A FEW SECONDS LATE. ONLY USE THE HD REMASTERS.</div>
+<input id="q" type="search" placeholder="Search for a film" aria-label="Search for a film">
+<ul id="list"></ul>
+<p id="msg" role="status"></p>
+<p>All files are on <a href="https://github.com/XhyponS/P-Ramlee-SRT">GitHub</a>.</p>
+</main>
+<script>
+const REPO = "XhyponS/P-Ramlee-SRT";
+const INFO = {
+  "Bujang.Lapok.1957.1080p.WEB-DL.x264.AAC-Kekwa.track4.srt": "Bujang Lapok (1957)",
+  "Pendekar Bujang Lapok.srt": "Pendekar Bujang Lapok (1959)",
+  "Anakkusazali.srt": "Anak-ku Sazali (1956)",
+  "IbuMertuaku.srt": "Ibu Mertua-ku (1962)",
+  "Laksamana.Do.Re.Mi.1972.1080p.SOOKA.WEB-DL.AAC2.0.H.264-MY.en.srt": "Laksamana Do Re Mi (1972), English",
+  "Masam2Manis.srt": "Masam-Masam Manis (1965)",
+  "Seniman.Bujang.Lapok.1961.WEB-DL.1080p.x264.AAC-Kekwa.track4.srt": "Seniman Bujang Lapok (1961)"
+};
+let files = Object.keys(INFO);
+const $ = id => document.getElementById(id);
+const title = f => INFO[f] || f.replace(/\.srt$/i, "").replace(/[._]/g, " ");
+const raw = f => `https://raw.githubusercontent.com/${REPO}/main/${encodeURIComponent(f)}`;
+
+async function download(f) {
+  try {
+    const res = await fetch(raw(f));
+    if (!res.ok) throw new Error();
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(await res.blob());
+    a.download = f;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    $("msg").textContent = "Downloaded " + f;
+  } catch {
+    $("msg").innerHTML = `Download failed. <a href="${raw(f)}">Open the file</a> and save it.`;
+  }
+}
+
+function show() {
+  const q = $("q").value.toLowerCase();
+  const found = files.filter(f => (title(f) + f).toLowerCase().includes(q));
+  $("list").replaceChildren(...found.map(f => {
+    const li = document.createElement("li");
+    li.innerHTML = "<div><h2></h2><small></small></div><button>Download</button>";
+    li.querySelector("h2").textContent = title(f);
+    li.querySelector("small").textContent = f;
+    li.querySelector("button").onclick = () => download(f);
+    return li;
+  }));
+  $("msg").textContent = found.length ? "" : "No film matches that search.";
+}
+
+$("q").oninput = show;
+show();
+
+// Picks up new .srt files you add to the repository
+fetch(`https://api.github.com/repos/${REPO}/contents`)
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(d => { files = d.map(x => x.name).filter(n => /\.srt$/i.test(n)); show(); })
+  .catch(() => {});
+</script>
+</body>
+</html>
