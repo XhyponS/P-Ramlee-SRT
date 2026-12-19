@@ -32,18 +32,19 @@ a{color:inherit}
 <input id="q" type="search" placeholder="Search for a film" aria-label="Search for a film">
 <ul id="list"></ul>
 <p id="msg" role="status"></p>
-<p>All files are on <a href="https://github.com/XhyponS/P-Ramlee-SRT">GitHub</a>.</p>
+<p>All files are on <a href="https://github.com/addmlks123/P-Ramlee-SRT">GitHub</a>.</p>
 </main>
 <script>
-const REPO = "XhyponS/P-Ramlee-SRT";
+const REPO = "addmlks123/P-Ramlee-SRT";
 const INFO = {
-  "Bujang.Lapok.1957.1080p.WEB-DL.x264.AAC-Kekwa.track4.srt": "Bujang Lapok (1957)",
-  "Pendekar Bujang Lapok.srt": "Pendekar Bujang Lapok (1959)",
   "Anakkusazali.srt": "Anak-ku Sazali (1956)",
+  "BujangLapok.srt": "Bujang Lapok (1957)",
+  "Pendekar Bujang Lapok.srt": "Pendekar Bujang Lapok (1959)",
+  "SenimanBujangLapok.srt": "Seniman Bujang Lapok (1961)",
   "IbuMertuaku.srt": "Ibu Mertua-ku (1962)",
-  "Laksamana.Do.Re.Mi.1972.1080p.SOOKA.WEB-DL.AAC2.0.H.264-MY.en.srt": "Laksamana Do Re Mi (1972), English",
   "Masam2Manis.srt": "Masam-Masam Manis (1965)",
-  "Seniman.Bujang.Lapok.1961.WEB-DL.1080p.x264.AAC-Kekwa.track4.srt": "Seniman Bujang Lapok (1961)"
+  "EnamJahanam.srt": "Enam Jahanam (1969)",
+  "LaksmanaDoReMi.srt": "Laksamana Do Re Mi (1972)"
 };
 let files = Object.keys(INFO);
 const $ = id => document.getElementById(id);
